@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root{
+  --header: #104f55;
+  --primary: #104f55;     
+  --danger-dark: #001219; 
+  --accent: #104f55;
+  --text: #1e1e1e;
+}
+
+/* Reset */
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body{
+  font-family: "Playfair Display", serif;
+  background: #edede9; 
+  color: var(--text);
+}
+
+/* Header */
+.site-header{
+  background: var(--header); 
+  color: white;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.site-header h1{
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+/* Layout general */
+.layout{
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 20px;
+  padding: 25px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Products grid */
+.products-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 18px;
+}
+
+/* Product card */
+.product-card{
+  background: white;
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.product-img{
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  background: #edede9;
+}
+
+/* Product info */
+.product-title{
+  font-weight: bold;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+  color: var(--header);
+}
+
+.product-price{
+  color: var(--accent);
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.product-stock{
+  font-size: 0.8rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+/* Buttons */
+.btn{
+  border: none;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.78rem; 
+}
+
+.btn-primary{
+  background: var(--primary); 
+  color: white;
+}
+
+.btn-danger{
+  background: var(--danger-dark); 
+  color: white;
+}
+
+.btn-muted{
+  background: var(--accent);
+  color: white;
+}
+
+.btn.full{
+  width: 100%;
+}
+
+/* Botones dentro de las cards cuando aparece "Quitar del carrito" */
+.product-actions{
+  margin-top: auto;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;      /* ← PARA EVITAR QUE SE ROMPA LA CARD */
+}
+
+.product-actions .btn{
+  padding: 6px 8px;
+  font-size: 0.75rem;    /* REDUCE MÁS PARA EVITAR DESBORDE */
+}
+
+/* Sidebar carrito */
+.sidebar{
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  border: 1px solid var(--accent);
+}
+
+.cart-item{
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--accent);
+}
+
+.cart-item:last-child{
+  border-bottom: none;
+}
+
+.cart-item-info{
+  flex: 1;
+}
+
+.cart-item-controls{
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.qty-badge{
+  background: var(--accent);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: bold;
+  color: white;
+}
+
+/* Total */
+#total-container{
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--accent);
+}
+
+.total-amount{
+  font-weight: bold;
+  font-size: 1rem;
+  margin-bottom: 8px;
+  color: var(--header);
+}
+
+/* Error */
+#error-container p{
+  background: #ffe5e5;
+  color: var(--danger-dark);
+  padding: 10px;
+  border-radius: 6px;
+  border-left: 4px solid var(--danger-dark);
+  margin-bottom: 12px;
+}
+
+/* Loading */
+.loading-spinner{
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: 4px solid #ddd;
+  border-top-color: var(--primary);
+  animation: spin .8s linear infinite;
+  margin: 25px auto;
+}
+
+@keyframes spin{
+  to{ transform: rotate(360deg); }
+}
+
+/* Cart badge */
+.icon-btn{
+  background: var(--header);
+  color: white;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#cart-badge{
+  background: var(--accent);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: bold;
+}
